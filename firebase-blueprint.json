@@ -1,0 +1,370 @@
+{
+  "entities": {
+    "BusinessProfile": {
+      "title": "BusinessProfile",
+      "description": "Business profile for multi-company POS and ERP operations.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "rif": { "type": "string" },
+        "businessType": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "logoBase64": { "type": "string" },
+        "posBanks": { "type": "array" },
+        "pagoMovilBanks": { "type": "array" },
+        "nextControlNumber": { "type": "integer" },
+        "dueAlertDays": { "type": "integer" },
+        "activePeriodStartMillis": { "type": "integer" },
+        "activePeriodLabel": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "rif", "businessType", "posBanks", "nextControlNumber", "dueAlertDays", "createdAt", "updatedAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Seller or administrator profile with security PIN.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "CASHIER"] },
+        "pin": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "code", "name", "role", "pin", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Dual-currency inventory SKU supporting unit and weighed retail sales.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "barcode": { "type": "string" },
+        "description": { "type": "string" },
+        "stock": { "type": "number" },
+        "minStock": { "type": "number" },
+        "unitCostUsd": { "type": "number" },
+        "profitPercent": { "type": "number" },
+        "salePriceUsd": { "type": "number" },
+        "retailPercent": { "type": "number" },
+        "retailPriceUsd": { "type": "number" },
+        "soldByWeight": { "type": "boolean" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "barcode", "description", "stock", "minStock", "unitCostUsd", "profitPercent", "salePriceUsd", "retailPercent", "retailPriceUsd", "soldByWeight", "createdAt", "updatedAt"]
+    },
+    "Combo": {
+      "title": "Combo",
+      "description": "Preconfigured product bundle insertable into POS cart.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "name": { "type": "string" },
+        "comboPriceUsd": { "type": "number" },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "name", "comboPriceUsd", "items", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer and credit account holder.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "docId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "notes": { "type": "string" },
+        "pendingDebtUsd": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "docId", "name", "pendingDebtUsd", "createdAt", "updatedAt"]
+    },
+    "PosTransaction": {
+      "title": "PosTransaction",
+      "description": "POS sale, credit, cash advance, credit payment, waste, or return record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "controlNumber": { "type": "integer" },
+        "suffix": { "type": "string" },
+        "txType": { "type": "string", "enum": ["SALE", "CREDIT", "ADVANCE", "CREDIT_ADVANCE", "CREDIT_PAYMENT", "WASTE", "RETURN"] },
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerDocId": { "type": "string" },
+        "bcvRate": { "type": "number" },
+        "deliveryEnabled": { "type": "boolean" },
+        "deliveryAddress": { "type": "string" },
+        "deliveryFeeUsd": { "type": "number" },
+        "advanceAmountBs": { "type": "number" },
+        "advanceTotalBs": { "type": "number" },
+        "subtotalUsd": { "type": "number" },
+        "discountUsd": { "type": "number" },
+        "discountReason": { "type": "string" },
+        "discountAuthorizedById": { "type": "string" },
+        "discountAuthorizedByName": { "type": "string" },
+        "discountAuthorizedByRole": { "type": "string" },
+        "totalUsd": { "type": "number" },
+        "totalBs": { "type": "integer" },
+        "paidUsdEquivalent": { "type": "number" },
+        "creditRemainingUsd": { "type": "number" },
+        "creditPaid": { "type": "boolean" },
+        "forgivenUsd": { "type": "number" },
+        "items": { "type": "array" },
+        "payments": { "type": "array" },
+        "changes": { "type": "array" },
+        "notes": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "sourceTxId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "controlNumber", "suffix", "txType", "bcvRate", "totalUsd", "totalBs", "creditPaid", "dateKey", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Supplier or company catalog record for purchases and accounts payable.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "name": { "type": "string" },
+        "rif": { "type": "string" },
+        "phone": { "type": "string" },
+        "contactName": { "type": "string" },
+        "address": { "type": "string" },
+        "notes": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "name", "active", "createdAt", "updatedAt"]
+    },
+    "SupplierInvoice": {
+      "title": "SupplierInvoice",
+      "description": "Supplier merchandise purchase invoice or manual payable with cash or credit terms and partial balance tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "invoiceDateMillis": { "type": "integer" },
+        "paymentCondition": { "type": "string", "enum": ["CASH", "CREDIT"] },
+        "paymentMethod": { "type": "string" },
+        "paymentReference": { "type": "string" },
+        "creditDays": { "type": "integer" },
+        "dueDateMillis": { "type": "integer" },
+        "earlyDiscountDays": { "type": "integer" },
+        "earlyDiscountPercent": { "type": "number" },
+        "totalUsd": { "type": "number" },
+        "paidUsd": { "type": "number" },
+        "remainingUsd": { "type": "number" },
+        "paid": { "type": "boolean" },
+        "paidDateMillis": { "type": "integer" },
+        "manualPayable": { "type": "boolean" },
+        "payableCategory": { "type": "string", "enum": ["SUPPLIER", "PAYROLL", "RENT", "UTILITIES", "OTHER"] },
+        "recurrence": { "type": "string", "enum": ["ONE_TIME", "WEEKLY", "BIWEEKLY", "MONTHLY"] },
+        "attachmentMimeType": { "type": "string" },
+        "notes": { "type": "string" },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "supplierName", "invoiceNumber", "invoiceDateMillis", "paymentCondition", "totalUsd", "paid", "createdAt", "updatedAt"]
+    },
+    "SupplierPayment": {
+      "title": "SupplierPayment",
+      "description": "Consolidated or partial supplier payment receipt allocating across one or more invoices.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "paymentDateMillis": { "type": "integer" },
+        "paymentMethod": { "type": "string" },
+        "bank": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "recipientPhone": { "type": "string" },
+        "recipientDocId": { "type": "string" },
+        "reference": { "type": "string" },
+        "currency": { "type": "string", "enum": ["USD", "BS"] },
+        "amountOriginal": { "type": "number" },
+        "bcvRate": { "type": "number" },
+        "totalPaidUsd": { "type": "number" },
+        "totalPaidBs": { "type": "integer" },
+        "earlyDiscountUsd": { "type": "number" },
+        "allocations": { "type": "array" },
+        "notes": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "supplierName", "paymentDateMillis", "paymentMethod", "currency", "amountOriginal", "bcvRate", "totalPaidUsd", "totalPaidBs", "allocations", "dateKey", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operational expense or cash outflow.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "currency": { "type": "string", "enum": ["USD", "BS"] },
+        "amountOriginal": { "type": "number" },
+        "bcvRate": { "type": "number" },
+        "amountUsd": { "type": "number" },
+        "amountBs": { "type": "integer" },
+        "paymentMethod": { "type": "string" },
+        "reference": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "category", "description", "currency", "amountOriginal", "bcvRate", "amountUsd", "amountBs", "dateKey", "createdAt", "updatedAt"]
+    },
+    "DailyClosing": {
+      "title": "DailyClosing",
+      "description": "Daily register closing summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "bcvRate": { "type": "number" },
+        "totalIncomeUsd": { "type": "number" },
+        "totalIncomeBs": { "type": "integer" },
+        "totalChangeBs": { "type": "integer" },
+        "totalChangeUsd": { "type": "number" },
+        "totalExpensesUsd": { "type": "number" },
+        "totalExpensesBs": { "type": "integer" },
+        "netCashUsd": { "type": "number" },
+        "netCashBs": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "dateKey", "bcvRate", "totalIncomeUsd", "totalIncomeBs", "totalChangeBs", "totalChangeUsd", "totalExpensesUsd", "totalExpensesBs", "netCashUsd", "netCashBs", "createdAt", "updatedAt"]
+    },
+    "HeldInvoice": {
+      "title": "HeldInvoice",
+      "description": "Paused POS invoice saved for later resumption.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "label": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "deliveryEnabled": { "type": "boolean" },
+        "deliveryAddress": { "type": "string" },
+        "deliveryFeeUsd": { "type": "number" },
+        "advanceBs": { "type": "number" },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "label", "deliveryEnabled", "deliveryFeeUsd", "advanceBs", "items", "createdAt", "updatedAt"]
+    },
+    "StockAdjustment": {
+      "title": "StockAdjustment",
+      "description": "Immutable admin-authorized manual stock adjustment audit record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productBarcode": { "type": "string" },
+        "productDescription": { "type": "string" },
+        "previousStock": { "type": "number" },
+        "newStock": { "type": "number" },
+        "delta": { "type": "number" },
+        "adjustmentMode": { "type": "string", "enum": ["ADD", "SUBTRACT", "SET_EXACT"] },
+        "reason": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessId", "productId", "productDescription", "previousStock", "newStock", "delta", "adjustmentMode", "dateKey", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/BusinessProfile" },
+      "description": "User-owned business profiles"
+    },
+    "/users/{userId}/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "User-owned employees and sellers"
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "User-owned inventory products"
+    },
+    "/users/{userId}/combos/{comboId}": {
+      "schema": { "$ref": "#/entities/Combo" },
+      "description": "User-owned product combos"
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "User-owned customers"
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/PosTransaction" },
+      "description": "User-owned POS transactions"
+    },
+    "/users/{userId}/supplierInvoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/SupplierInvoice" },
+      "description": "User-owned supplier invoices"
+    },
+    "/users/{userId}/supplierPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/SupplierPayment" },
+      "description": "User-owned supplier payment receipts"
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "User-owned operating expenses"
+    },
+    "/users/{userId}/dailyClosings/{closingId}": {
+      "schema": { "$ref": "#/entities/DailyClosing" },
+      "description": "User-owned daily closings"
+    },
+    "/users/{userId}/heldInvoices/{heldId}": {
+      "schema": { "$ref": "#/entities/HeldInvoice" },
+      "description": "User-owned held POS invoices"
+    },
+    "/users/{userId}/stockAdjustments/{adjustmentId}": {
+      "schema": { "$ref": "#/entities/StockAdjustment" },
+      "description": "User-owned immutable manual stock adjustment logs"
+    },
+    "/users/{userId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "User-owned suppliers and creditor companies"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "CHEMA",
+  "description": "POS y ERP bimoneda USD/VES con tasa BCV oficial, inventario, créditos, cierres diarios y sincronización.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

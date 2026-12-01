@@ -1,0 +1,27 @@
+{
+  "id": "./?source=pwa",
+  "name": "CHEMA POS & ERP",
+  "short_name": "CHEMA POS",
+  "description": "Punto de Venta bimoneda (USD / VES), tasa BCV oficial en tiempo real, inventario, créditos y cierres diarios.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090F13",
+  "theme_color": "#090F13",
+  "lang": "es-VE",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
