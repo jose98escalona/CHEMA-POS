@@ -82,7 +82,6 @@ fun SettingsScreen(
     var employeeDeleteTarget by remember { mutableStateOf<EmployeeEntity?>(null) }
     var showNewPeriodDialog by remember { mutableStateOf(false) }
     var showResetDataDialog by remember { mutableStateOf(false) }
-    var showEmailConnectDialog by remember { mutableStateOf(false) }
 
     var name by remember(business) { mutableStateOf(business?.name ?: "") }
     var rif by remember(business) { mutableStateOf(business?.rif ?: "") }
@@ -144,18 +143,11 @@ fun SettingsScreen(
                                 ) { Text("Cerrar Sesión") }
                             }
                         } else {
-                            Text("Operando en Modo Local Offline. Inicia sesión con tu correo o Google para sincronizar en tiempo real entre Android, iPhone y PC.", style = MaterialTheme.typography.bodySmall)
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Button(onClick = { showEmailConnectDialog = true }, modifier = Modifier.weight(1f)) {
-                                    Icon(Icons.Filled.Email, contentDescription = null, modifier = Modifier.size(16.dp))
-                                    Spacer(Modifier.width(6.dp))
-                                    Text("Conectar Correo")
-                                }
-                                OutlinedButton(onClick = onRequestSignIn, modifier = Modifier.weight(1f)) {
-                                    Icon(Icons.Filled.CloudSync, contentDescription = null, modifier = Modifier.size(16.dp))
-                                    Spacer(Modifier.width(6.dp))
-                                    Text("Google")
-                                }
+                            Text("Operando en Modo Local Offline. Inicia sesión con Google para compartir datos en tiempo real entre dispositivos.", style = MaterialTheme.typography.bodySmall)
+                            Button(onClick = onRequestSignIn, modifier = Modifier.fillMaxWidth()) {
+                                Icon(Icons.Filled.CloudSync, contentDescription = null)
+                                Spacer(Modifier.width(8.dp))
+                                Text("Conectar Cuenta Google")
                             }
                         }
                     }
@@ -762,100 +754,6 @@ fun SettingsScreen(
                 vm.resetBusinessData(scopeSel, pin) { ok ->
                     if (ok) showResetDataDialog = false
                 }
-            }
-        )
-    }
-
-    if (showEmailConnectDialog) {
-        var emailInput by remember { mutableStateOf("") }
-        var passwordInput by remember { mutableStateOf("") }
-        var isRegister by remember { mutableStateOf(false) }
-        var isBusy by remember { mutableStateOf(false) }
-        var authErr by remember { mutableStateOf<String?>(null) }
-
-        AlertDialog(
-            onDismissRequest = { if (!isBusy) showEmailConnectDialog = false },
-            title = { Text(if (isRegister) "Crear cuenta con Correo" else "Iniciar sesión con Correo") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(
-                            selected = !isRegister,
-                            onClick = { isRegister = false; authErr = null },
-                            label = { Text("Iniciar sesión") },
-                            modifier = Modifier.weight(1f)
-                        )
-                        FilterChip(
-                            selected = isRegister,
-                            onClick = { isRegister = true; authErr = null },
-                            label = { Text("Registrarse") },
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                    OutlinedTextField(
-                        value = emailInput,
-                        onValueChange = { emailInput = it },
-                        label = { Text("Correo electrónico") },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    OutlinedTextField(
-                        value = passwordInput,
-                        onValueChange = { passwordInput = it },
-                        label = { Text("Contraseña") },
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    authErr?.let { err ->
-                        Text(err, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-            },
-            confirmButton = {
-                Button(
-                    enabled = !isBusy,
-                    onClick = {
-                        isBusy = true
-                        authErr = null
-                        if (isRegister) {
-                            GoogleAuthHelper.registerWithEmail(
-                                email = emailInput,
-                                password = passwordInput,
-                                scope = scope,
-                                onSuccess = {
-                                    isBusy = false
-                                    showEmailConnectDialog = false
-                                    vm.notifyMessage("Cuenta conectada en tiempo real")
-                                },
-                                onError = { msg ->
-                                    isBusy = false
-                                    authErr = msg
-                                }
-                            )
-                        } else {
-                            GoogleAuthHelper.signInWithEmail(
-                                email = emailInput,
-                                password = passwordInput,
-                                scope = scope,
-                                onSuccess = {
-                                    isBusy = false
-                                    showEmailConnectDialog = false
-                                    vm.notifyMessage("Sesión iniciada. Sincronizando...")
-                                },
-                                onError = { msg ->
-                                    isBusy = false
-                                    authErr = msg
-                                }
-                            )
-                        }
-                    }
-                ) { Text(if (isRegister) "Crear y Conectar" else "Entrar") }
-            },
-            dismissButton = {
-                TextButton(enabled = !isBusy, onClick = { showEmailConnectDialog = false }) { Text("Cancelar") }
             }
         )
     }

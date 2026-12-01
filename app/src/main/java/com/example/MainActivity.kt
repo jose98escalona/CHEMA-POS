@@ -170,12 +170,6 @@ private fun ChemaRoot(
         onDispose { Firebase.auth.removeAuthStateListener(listener) }
     }
 
-    LaunchedEffect(currentUser?.uid) {
-        if (currentUser != null && prefs.localOfflineMode) {
-            prefsStore.setLocalOfflineMode(false)
-        }
-    }
-
     LaunchedEffect(prefs.localOfflineMode) {
         if (Firebase.auth.currentUser == null && !prefs.localOfflineMode) {
             GoogleAuthHelper.attemptAutoSignIn(
